@@ -17,9 +17,6 @@ You can create it with the aptly named .createNotification() method, shows the n
 
 -def loginVerification():-> This one, obviously, checks the login details. actually, this one is for the Login Button, where this grabs what user has typed in the Username and Password box and checks them.
 
-## Progress -
-This is (as of typing) in v1.1.1. Currently, a prototype of desktop icons has been launched in this version, with support for 3rd party apps, that with a loader built-in to the OS. This doesn't need an internet connection if you already installed it, however, the app needs it, to check for updates. Don't expect so many "Windows 11" like features, as it is hard to implement all of them with just tkinter 8.6 of python. (I mean, I am not even using customtkinter for rounded buttons!)
-
 ## Foundation and the start -
 This project was started as a dummy GUI, single filed program, with just a dummy installer, back in 2021. This was the "Phase 1" of developement. after that, I added more and more features to it, and by the time, it made into a GUI mess, with still the dummy installer, but apps bundled into the installer, so it was just a GUI mess.
 
