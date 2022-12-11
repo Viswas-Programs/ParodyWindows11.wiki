@@ -1,5 +1,8 @@
 # Welcome to the ParodyWindows11 wiki!
 
+# DISCLAIMER:
+There is an issue going on with GitHub where accessing raw links won't work. so, neither the installer nor the update manager will work at this stage because of that. Until that's fixed on GitHub's side, those 2 programs won't run properly. 
+
 ## About: -
 This is a project where I try to imitate Operating Systems with GUI modules fully in python.
 Do note however that this parody Operating system works with your file system with the 'os' module and many others, either to copy\cut files, view files, or look up on your system settings.
