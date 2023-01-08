@@ -2,6 +2,7 @@
 
 # DISCLAIMER:
 There is an issue going on with GitHub where accessing raw links won't work. so, neither the installer nor the update manager will work at this stage because of that. Until that's fixed on GitHub's side, those 2 programs won't run properly. 
+Even if the installer is running, DON'T INSTALL IT THAT WAY FOR NOW! Installer is currently going on a fixing phase.
 
 ## About: -
 This is a project where I try to imitate Operating Systems with GUI modules fully in python.
