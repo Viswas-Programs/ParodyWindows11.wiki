@@ -35,5 +35,6 @@ You can create third party apps for this parody OS too! You need to create the a
 
 so for example, "aSETUP.py" should be the main file name. 
 
-### Adding your app to the software store [IN DEVELOPEMENT!]
-This is currently not implemented yet, however, the development is going to start for this feature. will update as accordingly.
+### Adding your app to the software store [Initial Dev Phase (Ph 1)]
+You need to make a PR to my repo for the softwareAppsList.json file. you need to give me the adequate the information like app name, description, and the link to your installer
+And the installing process on my end relies on your installer linked. so basically, my code executes the code you have in your code as a temporary file. then whatever's in the installer will execute. 
