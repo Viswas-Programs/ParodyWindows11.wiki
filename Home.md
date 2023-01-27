@@ -12,14 +12,10 @@ Do note however that this parody Operating system works with your file system wi
 Just because I can ;)
 
 ## Documentation: -
--Class Apps(object):-> This one has all the in-built apps, and the command to run the apps with the appropriate parameters to the app.
-
 -Class Notifications(object):-> This is the Notification system, it has a list tracking up all the notifications, the time of the notification, and the action to do if the notification is getting clicked on.
 You can create it with the aptly named .createNotification() method, shows the notification menu with .showNotificationList() method, and if you want to alert the user depending on the type of the notification, you call the .showNotification() method, it creates a message box, that acts as a popup notification!
 
 -Class GUIButtonCommand(object):-> As the name sounds, it is the GUI feature part, where if some widgets were to be shown, or desktop icons creation, it will happen here, basically it acts as a function to do different things, only when asked for, not with the OS starting.
-
--def loginVerification():-> This one, obviously, checks the login details. actually, this one is for the Login Button, where this grabs what user has typed in the Username and Password box and checks them.
 
 ## Foundation and the start -
 This project was started as a dummy GUI, single filed program, with just a dummy installer, back in 2021. This was the "Phase 1" of developement. after that, I added more and more features to it, and by the time, it made into a GUI mess, with still the dummy installer, but apps bundled into the installer, so it was just a GUI mess.
