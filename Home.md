@@ -8,6 +8,12 @@ Do note however that this parody Operating system works with your file system wi
 ## Why? -
 Just because I can ;)
 
+## Install:- 
+For Linux: There's a bash script to install
+For Windows: There's nothing yet, but since you're in windows, download from github : D
+### For user creation:  
+For Windows/Linux: Boot up with the "-config" parameter, and setup your new user that way
+
 ## Requirements: -
 Basic CLI Linux / Any modern operating system with python. 
 
