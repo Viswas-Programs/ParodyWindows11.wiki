@@ -8,6 +8,9 @@ Do note however that this parody Operating system works with your file system wi
 ## Why? -
 Just because I can ;)
 
+## Requirements: -
+Basic CLI Linux / Any modern operating system with python. 
+
 ## Documentation: -
 -Class Notifications(object):-> This is the Notification system, it has a list tracking up all the notifications, the time of the notification, and the action to do if the notification is getting clicked on.
 You can create it with the aptly named .createNotification() method, shows the notification menu with .showNotificationList() method, and if you want to alert the user depending on the type of the notification, you call the .showNotification() method, it creates a message box, that acts as a popup notification!
