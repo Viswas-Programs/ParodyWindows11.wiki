@@ -10,7 +10,9 @@ The reason is: the DWM frame will take up row=1, column=0 of the main window.
 The main documentation here-
 
 ## External methods intended for use:
-### createTopFrame() [function]:
+### createTopFrame():
+``def createTopFrame(root: tkinter.Tk, T_FG: str, T_BG: str, iconName: str, appName: str, PID: int, destroyFunc=None):``
+
 This function is designed to do `root.overrideredirect(True)` on the window, giving control of the window to the shell.
 Dragging, Focus, and Closing/Minimizing the window happens here.
 
@@ -19,8 +21,6 @@ This stores the given root window, the initial app name, label, and the close bu
 This theoretically also handles window previews from the taskbar, however it doesnt work in most linux system due to the host OS blocking the ImageGrab.bbox() function due to a display server error. (In my case with WSL2, an error with X11 comes up).
  
 This function handles parameters of: 
-`def createTopFrame(root: tkinter.Tk, T_FG: str, T_BG: str, iconName: str, appName: str, PID: int, destroyFunc=None):`
-
 * root (a tkinter.Tk object)
 * T_FG (string of the foreground/text colour)
 * T_BG (string of the background colour)
@@ -33,8 +33,9 @@ It returns the DWMFrame (The frame that contains the title bar and stuff), Incas
 
 Example: If you're going to use the custom Menu object that I've written, you can use this DWMFrame return to give it to that class. 
 
-### close(PID):
+### close():
 `def close(PID):`
+
 This function is the default function called when `destroyFunc` isn't provided in `createTopFrame()` and the user clicks on the "X" button
 This also is used in the task manager to end a process by default
 
@@ -44,8 +45,9 @@ Then it calls the `callHost.acknowledgeEndTask()` method to let the shell know t
 This function handles parameters of:
 * PID: integer of the concerned process ID
 
-### title(newTitle=None, PID=0):
+### title():
 `def title(newTitle=None, PID=0):`
+
 This function is used as a redirect function, overriding the existing tkinter.Tk's title function. This overriding is usually done by the `createTopFrame()` method, where the PID is auto-filled when you call that method with the PID given as the parameter. So, it behaves normally just like the tkinter.Tk's title function
 
 If newTitle is none (not provided, or a falsely value), then it returns the existing title of the window.
@@ -57,10 +59,11 @@ This function handles the parameters of:
 
 Returns the title of the window
 
-### focus(PID, *args):
+### focus():
 `def focus(PID, *args):`
 
-This function minimizes or returns normal state of the window depending on the previous state of the window with the concerned process ID
+This function minimizes or returns normal state of the window depending on the previous state of the window with the concerned process ID.
+
 It checks whether the state of the window is normal. If yes, it changes state to "withdrawn", and vice-versa.
 
 This is automatic, and if you want to set a manual focus, scroll below to the `setFocus` function
@@ -70,4 +73,41 @@ This function handles the parameters of:
 * *args: Escape for any event parameters.
 
 Returns the new state of the widget as string
-(WRITTEN AS OF 19:36 IST AT 07/03/2025. MORE DOCUMENTATION COMING SOON)
+
+### setFocus():
+`def setFocus(PID, newState):`
+
+Manually sets focus of the window concerned with the process ID
+
+It calls the tkinter.Tk's state function but with additional calls to .lift and .update the window.
+
+This function handles the parameters of: 
+* PID: Integer of the process ID of the window
+* newState: String of the new state of the window.
+
+Returns nothing, since there's no return statements.
+
+### getFocus():
+`def getFocus(PID):`
+
+Returns the current focus state of the window with the concerned process ID.
+
+### changeThemeForAllApps():
+`def changeThemeForAllApps(newBg, newFg):`
+
+Changes theme for all apps under the control of the window manager (Basically, all instances stored under `MANAGED_DWM_INSTANCES`).
+
+It changes the background, and tries to change foreground of all widgets, and if an error shows up that foreground is not applicable for the widget, it skips it instead of stopping there.
+
+This function handles the parameters of: 
+* newBg: background colour in string
+* newFg: foreground colour in string
+
+Returns nothing, there's no return statement here.
+
+### returnWindow():
+`def returnWindow(PID) -> tkinter.Tk`
+
+Returns the window, that is, the tkinter.Tk/tkinter.Toplevel object with the concerned process ID
+
+(Updated as of 19:54 IST 07/03/2025)
