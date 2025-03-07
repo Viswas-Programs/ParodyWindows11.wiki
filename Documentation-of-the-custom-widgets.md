@@ -15,13 +15,13 @@ This theoretically also handles window previews from the taskbar, however it doe
 This function handles parameters of: 
 `def createTopFrame(root: tkinter.Tk, T_FG: str, T_BG: str, iconName: str, appName: str, PID: int, destroyFunc=None):`
 
--root (a tkinter.Tk object)
--T_FG (string of the foreground/text colour)
--T_BG (string of the background colour)
--iconName (string of the icon name to be pulled from the loaded icons or from ProgramFiles/Icons/)
--appName (string of the app name to be displayed in the title bar) 
--PID (process ID in integer)
--destroyFunc=None: By default its none, so it uses a default function. If given, this function will be called when the user hits the "X" button.
+* root (a tkinter.Tk object)
+* T_FG (string of the foreground/text colour)
+* T_BG (string of the background colour)
+* iconName (string of the icon name to be pulled from the loaded icons or from ProgramFiles/Icons/)
+* appName (string of the app name to be displayed in the title bar) 
+* PID (process ID in integer)
+* destroyFunc=None: By default its none, so it uses a default function. If given, this function will be called when the user hits the "X" button.
 
 It returns the DWMFrame (The frame that contains the title bar and stuff), Incase if you're going to access it sometime later. 
 Example: If you're going to use the custom Menu object that I've written, you can use this DWMFrame return to give it to that class. 
@@ -35,7 +35,7 @@ It first calls the .destroy() method on the given root object, preferrably the t
 Then it calls the `callHost.acknowledgeEndTask()` method to let the shell know that the process is closed
 
 This function handles parameters of:
--PID: integer of the concerned process ID
+* PID: integer of the concerned process ID
 
 ### title(newTitle=None, PID=0):
 `def title(newTitle=None, PID=0):`
@@ -45,8 +45,8 @@ If newTitle is none (not provided, or a falsely value), then it returns the exis
 If it's provided, then it sets the window's title to newTitle
 
 This function handles the parameters of: 
--newTitle=None: Already explained above, and it expects a string value to set the title to, or a falsely value to skip
--PID=0: Usually autofilled by createTopFrame, but if used standalone, expects the integer form of the process ID of the window
+* newTitle=None: Already explained above, and it expects a string value to set the title to, or a falsely value to skip
+* PID=0: Usually autofilled by createTopFrame, but if used standalone, expects the integer form of the process ID of the window
 
 Returns the title of the window
 
@@ -59,9 +59,8 @@ It checks whether the state of the window is normal. If yes, it changes state to
 This is automatic, and if you want to set a manual focus, scroll below to the `setFocus` function
 
 This function handles the parameters of: 
--PID: An integer form of the process ID to auto-swap the focus of the window with the concerned process ID
--*args: Escape for any event parameters.
+*PID: An integer form of the process ID to auto-swap the focus of the window with the concerned process ID
+* *args: Escape for any event parameters.
 
 Returns the new state of the widget as string
-
 (WRITTEN AS OF 19:36 IST AT 07/03/2025. MORE DOCUMENTATION COMING SOON)
