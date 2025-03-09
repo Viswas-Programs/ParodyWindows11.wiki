@@ -7,6 +7,9 @@ To use this, in your app: Just call the `createTopFrame()` function with the req
 Make sure you use grid, or if you're using something else that doesn't go with grid, make a mainframe with grid and then convert your code
 The reason is: the DWM frame will take up row=1, column=0 of the main window. 
 
+### Important notes: 
+This over-rides the root.quit method to call it and then call `callHost.acknowledgeEndTask()` for letting the host know about the closure. 
+
 The main documentation here-
 
 ## External methods intended for use:
@@ -110,4 +113,75 @@ Returns nothing, there's no return statement here.
 
 Returns the window, that is, the tkinter.Tk/tkinter.Toplevel object with the concerned process ID
 
-(Updated as of 19:54 IST 07/03/2025)
+
+## Depreciated functions: 
+### focusMaximise():
+`def focusMaximise(PID):`
+
+Maximizing the window to a full screen window attached to the concerned process ID, or restore the window when already maximised.
+
+The problem with this function is, after it sets the full screen window, when you try to un-maximize this by calling the function again, the window's size wont update anymore with widgets. So the window wont resize dynamically for widgets.
+
+This is due to the problem with how root.geometry() works. Whenever I set a custom geometry with a set resolution (in this case, switching resolutions between screen resolution and default launch resolution), The window doesn't resize automatically anymore.  
+
+I couldn't find a suitable fix for this error, so if you have a full screen app that you don't want to restore again, you can use this. If not, plan your app use and widget stuff beforehand because after restoring the window wont be resizing by itself.
+
+Returns nothing, no return statement here as well.
+
+## Internal functions:
+### _changeThemeForAllApps():
+`def _chnageThemeForAllApps(newBg: string, newFg: string, widget: tkinter.BaseWidget):`
+
+This function sets the given theme with background and foreground for the specified widget.
+
+It is a recursive function, where it loops over the given widget's children widgets using the widget.winfo_children() function. It iterates over that list and tries to find more children inside of them, and change their background, and tries to change foreground with an exception handler for unsupported widgets (Like Frame for example)
+
+This function handles the parameters of: 
+* newBg: background colour in string
+* newFg: foreground(text) colour in string
+* widget: Any tkinter widget
+
+# errorHandler.py (messagebox class)
+
+The errorHandler.py file contains the messagebox class for displaying various types of Message boxes like error boxes, warning boxes and much more.
+
+This also takes use of the DWM library.
+
+This has some basic preset error messages specified in errorHandles.py where there are message codes with strings attached.
+
+All the methods in this class are **STATIC** methods, so this is a static class. There's no constructor here.
+Reason is, I am trying to imitate the tkinter.messagebox class definition and its parameter structure, so that an existing app that uses tkinter.messagebox can easily port over to errorHandler.messagebox without much of a hassle. 
+
+There are 5 methods in this class-
+* showerror()
+* showwarning()
+* showinfo()
+* askyesno()
+* askyesnocancel()
+
+We can split these into two groups, where each group has a slightly different set of parameters
+
+Group 1: Error/Info display boxes. 
+
+These don't give a choice to the user but instead displays what happened with the related task. 
+
+These contain
+* showerror()
+* showwarning()
+* showinfo()
+
+All these have a common parameter expectation. Here's an example from showerror()
+
+`def showerror(header=None, msg=None, root=None, use_preset=False, type_preset=None, quitOnResponse=False):`
+
+These methods create the appropriate message box with the correct icon, the given header (the title), the given message, and the root to create the TopLevel on
+
+Parameter explanation:
+* header: The header/title of the message box in string. If you're using a preset error message, the message code will be the title
+* msg: The message content of the message box in string. If you're using a preset error message, the default error message linked to the message code will be the content
+* root: The root window of the message box to attach and create a TopLevel on. If not specified, it'll create it's own root window and then attach itself to that.
+* use_preset: A boolean with default value false to determine whether to use a preset value.
+* type_preset: The message box preset code to use, the codes are at errorHandles.py. You can mention any one of those keys here.
+* quitOnResponse: A boolean with default value false, to determine whether on giving a response or clicking a button should close the application itself. It basically calls root.destroy() after a button is clicked.
+
+(UPDATED AS OF 09:59 IST 09/Mar/2025)
